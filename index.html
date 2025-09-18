@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My AWS Amplify Website</title>
+    <style>
+        :root {
+            --primary-color: #FF9900;
+            --secondary-color: #232F3E;
+            --accent-color: #146EB4;
+            --light-color: #F2F2F2;
+            --dark-color: #131A22;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            color: var(--accent-color);
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .steps {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .step {
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 0.5rem;
+        }
+        
+        .code {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+        
+        .btn:hover {
+            background: #e68900;
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Deploy Your Website with AWS Amplify</h1>
+        <p>A step-by-step guide to making your website live</p>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <h2>What is AWS Amplify?</h2>
+            <p>AWS Amplify is a set of tools and services that enables developers to build full-stack applications on AWS. It provides a simple way to deploy and host static websites and web apps with continuous deployment from Git repositories.</p>
+        </div>
+        
+        <h2>Steps to Deploy Your Website</h2>
+        <div class="steps">
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Prepare Your Website</strong>
+                <p>Create your website files (HTML, CSS, JS) and test them locally.</p>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Create a GitHub Repository</strong>
+                <p>Upload your code to a GitHub repository that Amplify will connect to.</p>
+                <a href="https://github.com/new" class="btn" target="_blank">Create Repo</a>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Set Up AWS Amplify</strong>
+                <p>Sign in to AWS Management Console and navigate to Amplify service.</p>
+                <a href="https://aws.amazon.com/amplify/" class="btn" target="_blank">AWS Amplify</a>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Connect Repository</strong>
+                <p>Connect your GitHub repository to Amplify for continuous deployment.</p>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Configure Build Settings</strong>
+                <p>Amplify will auto-detect settings, but you can customize if needed.</p>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">6</span>
+                <strong>Deploy Your Website</strong>
+                <p>Review and deploy. Your site will be live with a custom amplifyapp.com domain.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Sample Amplify Configuration</h2>
+            <p>Here's a simple amplify.yml configuration file for a basic static website:</p>
+            <div class="code">
+version: 1<br>
+frontend:<br>
+&nbsp;&nbsp;phases:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;preBuild:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commands: []<br>
+&nbsp;&nbsp;&nbsp;&nbsp;build:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commands: []<br>
+&nbsp;&nbsp;artifacts:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;baseDirectory: /<br>
+&nbsp;&nbsp;&nbsp;&nbsp;files:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- '**/*'<br>
+&nbsp;&nbsp;cache:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;paths: []
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Next Steps</h2>
+            <p>After your website is deployed, you can:</p>
+            <ul>
+                <li>Set up a custom domain</li>
+                <li>Enable CDN for faster loading</li>
+                <li>Add authentication with Amplify Auth</li>
+                <li>Connect to a backend API</li>
+            </ul>
+            <a href="https://docs.aws.amazon.com/amplify/" class="btn" target="_blank">Amplify Documentation</a>
+        </div>
+    </div>
+    
+    <footer>
+        <p>AWS Amplify Deployment Guide | Made with ❤️ for developers</p>
+    </footer>
+
+    <script>
+        // Simple JavaScript to enhance the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to steps when they come into view
+            const steps = document.querySelectorAll('.step');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            steps.forEach(step => {
+                step.style.opacity = 0;
+                step.style.transform = 'translateY(20px)';
+                step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(step);
+            });
+        });
+    </script>
+</body>
+</html>
